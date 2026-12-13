@@ -1,4 +1,27 @@
 {
+  "landing": {
+    "aboutMe": {
+      "badge": "Multidisipliner Mühendis",
+      "title_hi": "Merhaba!",
+      "title_name": "Ben Ali Cihan",
+      "paragraph": "TODO: bio",
+      "background_label": "BACKGROUND",
+      "background_value": "Mechanical Eng.",
+      "focus_label": "FOCUS",
+      "focus_value": "TODO: focus"
+    },
+    "areas": {
+      "ios": {
+        "title": "iOS Geliştirme",
+        "description": "Uygulamalar, açık kaynak katkıları ve yetenekler"
+      },
+      "art": {
+        "title": "Sanat",
+        "description": "Dijital çizimlerim"
+      }
+    }
+  },
+
   "navbar": {
     "logo": "aCs",
     "tabs": {
@@ -14,6 +37,11 @@
     "title_hi": "Merhaba!",
     "title_name": "Ben Ali Cihan",
     "title_role": "iOS Geliştirici",
+    "badge": "iOS DEVELOPER",
+    "background_label": "BACKGROUND",
+    "background_value": "Mechanical Eng.",
+    "focus_label": "FOCUS",
+    "focus_value": "iOS Ecosystem",
 
     "paragraph": "Makine Mühendisliği geçmişimden gelen analitik problem çözme yeteneğini mobil yazılım dünyasına taşıyan bir iOS Geliştiricisiyim. Harvard CS50 ile başlayan yazılım yolculuğumda Swift ve iOS ekosistemi üzerine uzmanlaştım. Tüpraş’taki stajım ve kişisel projelerimle kazandığım pratik deneyimi, temiz, verimli ve kullanıcı dostu uygulamalar geliştirmek için kullanıyorum. Sürekli öğrenmeye ve karmaşık teknik zorlukları aşmaya odaklıyım."
   },

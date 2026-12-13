@@ -7,7 +7,14 @@ import { useThemeColors } from "../utils/useThemeColors";
 import { useTranslation } from "react-i18next";
 import SocialView from "../social/SocialView";
 
-const AboutMe: React.FC = () => {
+type AboutMeProps = {
+  // Translation block (in src/i18n/*.json) that holds this section's text.
+  textKey?: string;
+  // Set to false to hide the bio card and center the intro.
+  showBio?: boolean;
+};
+
+const AboutMe: React.FC<AboutMeProps> = ({ textKey = "aboutMe", showBio = true }) => {
   const colors = useThemeColors();
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
@@ -36,9 +43,9 @@ const AboutMe: React.FC = () => {
       ]}>
         
         {/* Left Side: Bold Intro */}
-        <View style={[styles.introSide, isMobile && { alignItems: 'center', width: '100%' }]}>
+        <View style={[styles.introSide, !showBio && { alignItems: 'center' }, isMobile && { alignItems: 'center', width: '100%' }]}>
           <View style={styles.badge}>
-            <ThemedText style={styles.badgeText}>iOS DEVELOPER</ThemedText>
+            <ThemedText style={styles.badgeText}>{t(`${textKey}.badge`)}</ThemedText>
           </View>
           
           <ThemedText style={[
@@ -46,7 +53,7 @@ const AboutMe: React.FC = () => {
             isMobile && { fontSize: 36, lineHeight: 42, textAlign: 'center' },
             isSmallMobile && { fontSize: 32, lineHeight: 38 }
           ]}>
-            {t("aboutMe.title_hi")} <HelloWave />
+            {t(`${textKey}.title_hi`)} <HelloWave />
           </ThemedText>
           
           <ThemedText style={[
@@ -54,7 +61,7 @@ const AboutMe: React.FC = () => {
             isMobile && { fontSize: 36, lineHeight: 42, textAlign: 'center' },
             isSmallMobile && { fontSize: 32, lineHeight: 38 }
           ]}>
-            {t("aboutMe.title_name")}
+            {t(`${textKey}.title_name`)}
           </ThemedText>
 
           <SocialView />
@@ -69,7 +76,7 @@ const AboutMe: React.FC = () => {
         </View>
 
         {/* Right Side: The Story Card */}
-        <View style={[styles.storySide, isMobile && { width: '100%' }]}>
+        {showBio && <View style={[styles.storySide, isMobile && { width: '100%' }]}>
           <View style={[
             styles.glassCard, 
             { backgroundColor: 'rgba(28, 28, 30, 0.6)' },
@@ -81,7 +88,7 @@ const AboutMe: React.FC = () => {
               isMobile && { fontSize: 15, lineHeight: 24, marginBottom: 24 },
               isSmallMobile && { fontSize: 14, lineHeight: 22, marginBottom: 20 }
             ]}>
-              {t("aboutMe.paragraph")}
+              {t(`${textKey}.paragraph`)}
             </ThemedText>
             
             {/* Quick Stats / Journey Tags */}
@@ -97,8 +104,8 @@ const AboutMe: React.FC = () => {
                 styles.statBox,
                 isSmallMobile && { paddingHorizontal: 0 }
               ]}>
-                <ThemedText style={styles.statLabel}>BACKGROUND</ThemedText>
-                <ThemedText style={styles.statValue}>Mechanical Eng.</ThemedText>
+                <ThemedText style={styles.statLabel}>{t(`${textKey}.background_label`)}</ThemedText>
+                <ThemedText style={styles.statValue}>{t(`${textKey}.background_value`)}</ThemedText>
               </View>
               
               <View style={[
@@ -114,12 +121,12 @@ const AboutMe: React.FC = () => {
                   paddingHorizontal: 0
                 }
               ]}>
-                <ThemedText style={styles.statLabel}>FOCUS</ThemedText>
-                <ThemedText style={styles.statValue}>iOS Ecosystem</ThemedText>
+                <ThemedText style={styles.statLabel}>{t(`${textKey}.focus_label`)}</ThemedText>
+                <ThemedText style={styles.statValue}>{t(`${textKey}.focus_value`)}</ThemedText>
               </View>
             </View>
           </View>
-        </View>
+        </View>}
 
       </View>
     </ThemedView>

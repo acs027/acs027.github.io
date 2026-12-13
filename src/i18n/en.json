@@ -1,4 +1,27 @@
 {
+  "landing": {
+    "aboutMe": {
+      "badge": "Multidisciplinary Engineer",
+      "title_hi": "Hi!",
+      "title_name": "I'm Ali Cihan",
+      "paragraph": "TODO: bio",
+      "background_label": "BACKGROUND",
+      "background_value": "Mechanical Eng.",
+      "focus_label": "FOCUS",
+      "focus_value": "TODO: focus"
+    },
+    "areas": {
+      "ios": {
+        "title": "iOS Development",
+        "description": "Apps, open source contributions and skills"
+      },
+      "art": {
+        "title": "Art",
+        "description": "Digital paintings made by me"
+      }
+    }
+  },
+
   "navbar": {
   "logo": "aCs",
   "tabs": {
@@ -14,6 +37,11 @@
     "title_hi": "Hi!",
     "title_name": "I'm Ali Cihan",
     "title_role": "iOS Developer",
+    "badge": "iOS DEVELOPER",
+    "background_label": "BACKGROUND",
+    "background_value": "Mechanical Eng.",
+    "focus_label": "FOCUS",
+    "focus_value": "iOS Ecosystem",
 
     "paragraph": "I am an iOS Developer who applies the rigorous problem-solving logic of Mechanical Engineering to mobile software. My journey began with Harvard’s CS50, leading me to specialize in Swift and the iOS ecosystem. With hands-on experience gained at Tüpraş and through various personal projects, I focus on building clean, efficient, and user-friendly applications. I am dedicated to continuous learning and eager to tackle complex technical challenges."
   },
