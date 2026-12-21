@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { StyleSheet, useWindowDimensions, View, Pressable } from "react-native";
+import { StyleSheet, View, Pressable } from "react-native";
+import { useHydratedWindowDimensions } from "@/hooks/useHydratedWindowDimensions";
 import { ThemedView } from "../utils/ThemedView";
 import ProjectCard from "./ProjectCard";
 import { ThemedText } from "../utils/ThemedText";
@@ -14,7 +15,7 @@ interface ProjectsProps {
 
 const Projects: React.FC<ProjectsProps> = ({ onLayout }) => {
   const colors = useThemeColors();
-  const { width } = useWindowDimensions();
+  const { width } = useHydratedWindowDimensions();
   const { t } = useTranslation();
   const [showAll, setShowAll] = useState(false);
 

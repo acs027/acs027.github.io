@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { Href, Link } from "expo-router";
 import { Feather } from "@expo/vector-icons";
@@ -21,12 +21,7 @@ export default function LandingScreen() {
   const { t } = useTranslation();
   const colors = useThemeColors();
 
-  // The static HTML is rendered without a window width, and hydration does not
-  // patch mismatched styles. Remounting AboutMe applies the real layout.
-  const [hydrated, setHydrated] = useState(false);
-
   useEffect(() => {
-    setHydrated(true);
     if (Platform.OS === "web") {
       ReactGA.initialize("G-HC71E8M7SR");
       ReactGA.send({ hitType: "pageview", page: window.location.pathname });
@@ -40,7 +35,7 @@ export default function LandingScreen() {
       contentContainerStyle={styles.container}
       showsVerticalScrollIndicator={false}
     >
-      <AboutMe key={hydrated ? "client" : "static"} textKey="landing.aboutMe" showBio={false} />
+      <AboutMe textKey="landing.aboutMe" showBio={false} />
 
       {AREAS.map(({ key, href }) => (
         <Link key={key} href={href} asChild>

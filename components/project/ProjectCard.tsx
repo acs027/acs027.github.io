@@ -1,4 +1,5 @@
-import { StyleSheet, useWindowDimensions, View, Platform, Pressable } from "react-native";
+import { StyleSheet, View, Platform, Pressable } from "react-native";
+import { useHydratedWindowDimensions } from "@/hooks/useHydratedWindowDimensions";
 import { Image } from "expo-image";
 import { ThemedText } from "../utils/ThemedText";
 import { ExternalLink } from "../utils/ExternalLink";
@@ -23,7 +24,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   title, repoLink, appStoreLink, testFlightLink, description, techStack, images, gif
 }) => {
     const colors = useThemeColors();
-  const { width } = useWindowDimensions();
+  const { width } = useHydratedWindowDimensions();
   const isMobile = width < 600;
   const { t } = useTranslation();
 

@@ -1,5 +1,6 @@
 import React from "react";
-import { StyleSheet, View, useWindowDimensions, Platform } from "react-native";
+import { StyleSheet, View, Platform } from "react-native";
+import { useHydratedWindowDimensions } from "@/hooks/useHydratedWindowDimensions";
 import { ThemedView } from "../utils/ThemedView";
 import { ThemedText } from "../utils/ThemedText";
 import { HelloWave } from "../utils/HelloWave";
@@ -17,7 +18,7 @@ type AboutMeProps = {
 const AboutMe: React.FC<AboutMeProps> = ({ textKey = "aboutMe", showBio = true }) => {
   const colors = useThemeColors();
   const { t } = useTranslation();
-  const { width } = useWindowDimensions();
+  const { width } = useHydratedWindowDimensions();
   
   const isMobile = width < 768;
   const isSmallMobile = width < 480;

@@ -4,9 +4,9 @@ import {
   StyleSheet,
   TextInput,
   TouchableOpacity,
-  useWindowDimensions,
   View,
 } from "react-native";
+import { useHydratedWindowDimensions } from "@/hooks/useHydratedWindowDimensions";
 import { Entypo, Feather } from "@expo/vector-icons";
 import { useThemeColors } from "../utils/useThemeColors";
 import { ThemedText } from "../utils/ThemedText";
@@ -14,7 +14,7 @@ import { ThemedView } from "../utils/ThemedView";
 import { useTranslation } from "react-i18next";
 
 export default function Contact() {
-  const { width } = useWindowDimensions();
+  const { width } = useHydratedWindowDimensions();
   const isLargeScreen = width >= 850;
   const colors = useThemeColors();
   const { t } = useTranslation();

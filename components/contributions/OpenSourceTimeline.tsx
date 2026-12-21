@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Pressable, useWindowDimensions } from "react-native";
+import { View, Pressable } from "react-native";
+import { useHydratedWindowDimensions } from "@/hooks/useHydratedWindowDimensions";
 import Svg, { Circle, G, Path, Text as SvgText } from "react-native-svg";
 import { useThemeColors } from "../utils/useThemeColors";
 import { GitIcon } from "../icons/skills/GitIcon";
@@ -24,7 +25,7 @@ export default function ContributionGraph({ title, titleUrl, items }: Props) {
   const colors = useThemeColors();
 
   const height = startY + gap * items.length;
-  const screen = useWindowDimensions();
+  const screen = useHydratedWindowDimensions();
   const imageWidth = screen.width < 1000 ? screen.width * 0.8 : 800;
   const ratio = 600 / imageWidth;
   const imageHeight = height / ratio;

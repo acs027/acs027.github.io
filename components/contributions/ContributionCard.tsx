@@ -1,5 +1,6 @@
 import React from "react";
-import { Pressable, StyleSheet, View, useWindowDimensions, Platform, Linking } from "react-native";
+import { Pressable, StyleSheet, View, Platform, Linking } from "react-native";
+import { useHydratedWindowDimensions } from "@/hooks/useHydratedWindowDimensions";
 import { ThemedText } from "../utils/ThemedText";
 import { useThemeColors } from "../utils/useThemeColors";
 import { Ionicons } from "@expo/vector-icons";
@@ -11,7 +12,7 @@ type ContributionCardProps = {
 };
 
 export default function ContributionCard({ title, titleUrl, items }: ContributionCardProps) {
-  const { width } = useWindowDimensions();
+  const { width } = useHydratedWindowDimensions();
   const colors = useThemeColors();
   const isMobile = width < 768;
 

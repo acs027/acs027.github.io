@@ -4,9 +4,9 @@ import {
   Text,
   Pressable,
   StyleSheet,
-  useWindowDimensions,
   Platform,
 } from "react-native";
+import { useHydratedWindowDimensions } from "@/hooks/useHydratedWindowDimensions";
 import { useThemeColors } from "../utils/useThemeColors";
 import { ThemedView } from "../utils/ThemedView";
 import { ThemedText } from "../utils/ThemedText";
@@ -22,7 +22,7 @@ type HeaderNavBarProps = {
 export default function HeaderNavBar({ onNavigate, currentSection }: HeaderNavBarProps) {
   const { t } = useTranslation();
   const colors = useThemeColors();
-  const { width } = useWindowDimensions();
+  const { width } = useHydratedWindowDimensions();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const isSmall = width < 850;

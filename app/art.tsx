@@ -1,57 +1,53 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Image as RNImage,
   Modal,
   Platform,
   Pressable,
   ScrollView,
   StyleSheet,
-  useWindowDimensions,
   View,
 } from "react-native";
+import { useHydratedWindowDimensions } from "@/hooks/useHydratedWindowDimensions";
 import { Image } from "expo-image";
 import { Link } from "expo-router";
 import { Feather } from "@expo/vector-icons";
 import ReactGA from "react-ga4";
 
-type Artwork = { uri: string; width: number; height: number };
-
-// Every image in assets/art is shown, newest (highest file name) first.
-// To add a painting, drop a web-sized .jpg or .png into that folder.
-const context = require.context("../assets/art", false, /\.(jpe?g|png)$/);
-const ARTWORKS: Artwork[] = context
-  .keys()
-  .sort((a: string, b: string) => b.localeCompare(a, "en", { numeric: true }))
-  .map((key: string) => {
-    const asset = context(key);
-    // Web assets are already { uri, width, height }; native ones are ids.
-    return typeof asset === "number" ? RNImage.resolveAssetSource(asset) : asset;
-  });
-
-const GAP = 8;
-
-// Puts each painting in the currently shortest column.
-function toColumns(count: number): number[][] {
-  const columns: number[][] = Array.from({ length: count }, () => []);
-  const heights: number[] = new Array(count).fill(0);
-  ARTWORKS.forEach((art, index) => {
-    const shortest = heights.indexOf(Math.min(...heights));
-    columns[shortest].push(index);
-    heights[shortest] += art.height / art.width;
-  });
-  return columns;
-}
+import {
+  ART_GAP as GAP,
+  ARTWORKS,
+  artColumnCount,
+  artColumns,
+  type Artwork,
+} from "@/data/artworks";
 
 function Painting({ art }: { art: Artwork }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  // An image from the static HTML can finish loading before React attaches onLoad.
+  useEffect(() => {
+    if (ref.current?.complete && ref.current.naturalWidth > 0) setLoaded(true);
+  }, []);
+
   if (Platform.OS === "web") {
     // A plain <img> gives us native lazy loading, which expo-image lacks here.
+    // Its tile already has the painting's size, so loading only fades it in.
     return (
       <img
+        ref={ref}
         src={art.uri}
         alt=""
         loading="lazy"
         decoding="async"
-        style={{ width: "100%", height: "100%", display: "block" }}
+        onLoad={() => setLoaded(true)}
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "block",
+          opacity: loaded ? 1 : 0,
+          transition: "opacity 0.3s ease",
+        }}
       />
     );
   }
@@ -59,19 +55,16 @@ function Painting({ art }: { art: Artwork }) {
 }
 
 export default function ArtScreen() {
-  const { width } = useWindowDimensions();
-  const [mounted, setMounted] = useState(false);
+  const { width } = useHydratedWindowDimensions();
   const [selected, setSelected] = useState<number | null>(null);
 
-  const columnCount = width < 600 ? 2 : width < 1000 ? 3 : width < 1600 ? 4 : 5;
-  const columns = useMemo(() => toColumns(columnCount), [columnCount]);
+  const columnCount = artColumnCount(width);
+  const columns = useMemo(() => artColumns(columnCount), [columnCount]);
 
   const step = (by: number) =>
     setSelected((i) => (i === null ? i : (i + by + ARTWORKS.length) % ARTWORKS.length));
 
   useEffect(() => {
-    // The column count depends on the window, which static rendering can't know.
-    setMounted(true);
     if (Platform.OS === "web") {
       ReactGA.initialize("G-HC71E8M7SR");
       ReactGA.send({ hitType: "pageview", page: window.location.pathname });
@@ -93,25 +86,24 @@ export default function ArtScreen() {
   return (
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.grid}>
-        {mounted &&
-          columns.map((column, c) => (
-            <View key={c} style={styles.column}>
-              {column.map((index) => {
-                const art = ARTWORKS[index];
-                return (
-                  <Pressable
-                    key={art.uri}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Painting ${index + 1}`}
-                    onPress={() => setSelected(index)}
-                    style={[styles.tile, { aspectRatio: art.width / art.height }]}
-                  >
-                    <Painting art={art} />
-                  </Pressable>
-                );
-              })}
-            </View>
-          ))}
+        {columns.map((column, c) => (
+          <View key={c} style={styles.column}>
+            {column.map((index) => {
+              const art = ARTWORKS[index];
+              return (
+                <Pressable
+                  key={art.uri}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Painting ${index + 1}`}
+                  onPress={() => setSelected(index)}
+                  style={[styles.tile, { aspectRatio: art.width / art.height }]}
+                >
+                  <Painting art={art} />
+                </Pressable>
+              );
+            })}
+          </View>
+        ))}
       </ScrollView>
 
       <Link href="/" asChild>

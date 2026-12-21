@@ -1,5 +1,6 @@
 import React from "react";
-import { View, StyleSheet, Pressable, Linking, useWindowDimensions } from "react-native";
+import { View, StyleSheet, Pressable, Linking } from "react-native";
+import { useHydratedWindowDimensions } from "@/hooks/useHydratedWindowDimensions";
 import { Feather, Entypo, SimpleLineIcons } from "@expo/vector-icons";
 import { useThemeColors } from "../utils/useThemeColors";
 import { ThemedView } from "../utils/ThemedView";
@@ -9,7 +10,7 @@ import { useTranslation } from "react-i18next";
 export default function Footer() {
   const colors = useThemeColors();
   const { t } = useTranslation();
-  const { width } = useWindowDimensions();
+  const { width } = useHydratedWindowDimensions();
   const isMobile = width < 600;
 
   const currentYear = new Date().getFullYear();

@@ -5,9 +5,9 @@ import {
   ScrollView,
   NativeSyntheticEvent,
   NativeScrollEvent,
-  useWindowDimensions,
   Platform,
 } from "react-native";
+import { useHydratedWindowDimensions } from "@/hooks/useHydratedWindowDimensions";
 import { Image } from "expo-image";
 import { ExpandableInfo } from "@/components/utils/ExpandableInfo";
 import Projects from "@/components/project/Projects";
@@ -26,7 +26,7 @@ import ChatOverlay from "@/components/chatbot/ChatOverlay";
 import "@/src/i18n";
 
 export default function HomeScreen({ section }: { section?: string }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useHydratedWindowDimensions();
   const colors = useThemeColors();
   const scrollViewRef = useRef<ScrollView>(null);
   const isProgrammaticScroll = useRef(false);
